@@ -122,7 +122,6 @@ footer .btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
 .caret{display:inline-block;width:2px;height:1em;background:currentColor;margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 #up{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:var(--shadow);z-index:9}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.case,.mini,.xp article{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes rise{from{transform:translateY(36px)}to{transform:none}}}}
 @media (prefers-reduced-motion:reduce){.caret{display:none}}
 @media (max-width:620px){.bar .wrap{gap:10px}nav{gap:10px;font-size:13.5px}.logo{display:none}}
 .badge{position:absolute;z-index:1;background:#fff;color:#1d1503;border-radius:14px;padding:10px 18px;box-shadow:0 12px 32px #0006;line-height:1.3}
@@ -146,11 +145,35 @@ nav a[aria-current]{color:var(--gold)}
 .reach>*{background:#1d1503;color:#fff;border-radius:16px;padding:22px 24px;text-decoration:none;min-width:0}.reach b{display:block;font:800 1.3rem var(--display)}.reach span{color:#d8d2c4;font-size:15px}
 @media (max-width:860px){nav{overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}}
 @media (max-width:620px){.edu{grid-template-columns:1fr;gap:14px;padding:22px}}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.marquee{overflow:hidden;background:var(--studio);color:var(--onstudio);padding-block:16px}
+.marquee div{display:flex;width:max-content}
+.marquee span{font:600 20px var(--display);padding-inline:26px;white-space:nowrap}.marquee span::after{content:"✦";color:var(--gold);margin-left:52px;font-size:14px}
+.case,.mini,.xp article,.edu,.bars article,.hi{transition:box-shadow .25s,border-color .25s,translate .25s}
+.case:hover,.mini:hover,.xp article:hover,.edu:hover,.bars article:hover,.hi:hover{translate:0 -6px;box-shadow:var(--shadow);border-color:var(--gold)}
+.cards a{transition:translate .2s,box-shadow .2s,border-color .2s}.cards a:hover{translate:0 -6px}
+.browser{transition:transform .2s ease-out;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.phone,.btn{transition:translate .3s,scale .2s,background .15s}
+.case:hover .phone,.mini:hover .phone{translate:0 -12px}
+.btn:hover{scale:1.05}.btn:active{scale:.97}
+h2::after{content:"";display:block;width:64px;height:5px;border-radius:9px;background:var(--gold);margin-top:14px;transform-origin:left}
+footer h2::after{background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+.marquee div{animation:slide 32s linear infinite}.marquee:hover div{animation-play-state:paused}@keyframes slide{to{transform:translateX(-50%)}}
+.intro>*{animation:enter .8s cubic-bezier(.2,.7,.2,1) backwards}
+.intro>:nth-child(2){animation-delay:.12s}.intro>:nth-child(3){animation-delay:.24s}.intro>:nth-child(4){animation-delay:.36s}.intro>:nth-child(5){animation-delay:.48s}
+@keyframes enter{from{opacity:0;transform:translateY(34px)}}
+.portrait{animation:portrait 1.2s ease-out backwards}@keyframes portrait{from{opacity:0;translate:60px 0}}
+.btn.main{background-image:linear-gradient(110deg,transparent 35%,#ffffff66 50%,transparent 65%);background-size:250% 100%;animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{from{background-position:150% 0}60%,to{background-position:-60% 0}}
+}
+@media (prefers-reduced-motion:reduce){#net{display:none}.marquee div{flex-wrap:wrap;width:auto;justify-content:center}.marquee span:nth-child(n+15){display:none}}
 </style>
 </head>
 <body>
 <div class="bar"><div class="wrap"><a class="logo" href="#top">Ubaid Akbar</a><nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button></div><div id="progress"></div></div>
 <header class="hero" id="top">
+<canvas id="net" aria-hidden="true"></canvas>
 <img class="portrait" src="assets/ubaid-akbar.jpg" alt="Ubaid Akbar, web developer from Mardan" fetchpriority="high">
 <div class="badge b1"><b>3rd place</b><span>Web dev competition</span></div>
 <div class="badge b2"><b>8 live sites</b><span>Vercel and GitHub</span></div>
@@ -169,6 +192,7 @@ nav a[aria-current]{color:var(--gold)}
 <div><b>2 programs</b><span>CodeAlpha and DecodeLabs training</span></div>
 <div><b>BSc CS</b><span>in progress at UET Mardan</span></div>
 </div></div>
+<div class="marquee" aria-hidden="true"><div><span>JavaScript</span><span>Python</span><span>C++</span><span>Java</span><span>Next.js</span><span>React</span><span>Flask</span><span>Tailwind CSS</span><span>Postgres</span><span>Docker</span><span>Jenkins</span><span>Git</span><span>Figma</span><span>Photoshop</span><span>JavaScript</span><span>Python</span><span>C++</span><span>Java</span><span>Next.js</span><span>React</span><span>Flask</span><span>Tailwind CSS</span><span>Postgres</span><span>Docker</span><span>Jenkins</span><span>Git</span><span>Figma</span><span>Photoshop</span></div></div>
 <main class="wrap">
 <section class="block" id="work"><h2>Selected work</h2><p class="sub">Full applications with accounts, data and admin tools behind the pages you see.</p>
 <article class="case">
@@ -222,7 +246,27 @@ const links=[...document.querySelectorAll('nav a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-30% 0px -65% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.hash);if(t)spy.observe(t)});
 $('up').onclick=()=>scrollTo({top:0});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const words=['Web developer and designer','Computer science student','AI and DevOps learner'],el=$('typed');let w=0,n=words[0].length,dir=-1;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const ease='cubic-bezier(.2,.7,.2,1)';
+const reveal=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;reveal.unobserve(e.target);const t=e.target,d=i++*90;
+const from=t.matches('.case')?'translateY(60px) scale(.96)':t.matches('.time li,.edu')?'translateX(-50px)':'translateY(44px)';
+t.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:700,delay:d,easing:ease,fill:'backwards'});
+t.querySelectorAll('.track i').forEach(b=>b.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:1400,delay:d+250,easing:ease,fill:'backwards'}));
+if(t.matches('h2'))t.animate([{width:'0px'},{width:'64px'}],{duration:800,delay:250,easing:ease,fill:'backwards',pseudoElement:'::after'})})},{threshold:.12});
+document.querySelectorAll('h2,.sub,.case,.mini,.xp article,.edu,.bars article,.alltools>div,.cards li,.hi,.time li,.reach>*,.facts .wrap>div').forEach(e=>reveal.observe(e));
+const count=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;count.unobserve(e.target);const el=e.target,full=el.textContent,m=full.match(/^(\d+)(.*)$/);if(!m)return;const start=performance.now();
+const step=now=>{const k=Math.min(1,(now-start)/1400),v=Math.max(1,Math.round(m[1]*k));el.textContent=k<1?v+(m[1]==='3'&&m[2].startsWith('rd')?['st','nd','rd'][v-1]+m[2].slice(2):m[2]):full;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
+document.querySelectorAll('.facts b').forEach(b=>count.observe(b));
+if(matchMedia('(hover: hover)').matches)document.querySelectorAll('.stage').forEach(st=>{const b=st.querySelector('.browser');
+st.onpointermove=e=>{const q=st.getBoundingClientRect();b.style.setProperty('--ry',((e.clientX-q.left)/q.width-.5)*12+'deg');b.style.setProperty('--rx',(.5-(e.clientY-q.top)/q.height)*10+'deg')};
+st.onpointerleave=()=>{b.style.removeProperty('--rx');b.style.removeProperty('--ry')}});
+const cv=$('net'),g=cv.getContext('2d'),hero=cv.parentElement;let W,H,pts=[],mouse=null,on=true;
+const size=()=>{W=cv.width=hero.clientWidth;H=cv.height=hero.clientHeight;pts=Array.from({length:Math.min(70,W/18|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5}))};
+size();addEventListener('resize',size);
+hero.onpointermove=e=>{const q=hero.getBoundingClientRect();mouse={x:e.clientX-q.left,y:e.clientY-q.top}};hero.onpointerleave=()=>mouse=null;
+new IntersectionObserver(es=>on=es[0].isIntersecting).observe(hero);
+const line=(a,b,max)=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<max){g.strokeStyle=`rgba(242,181,63,${(1-d/max)*.5})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}};
+const draw=()=>{requestAnimationFrame(draw);if(!on)return;g.clearRect(0,0,W,H);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;g.fillStyle='rgba(242,181,63,.8)';g.fillRect(p.x-1.5,p.y-1.5,3,3);for(let j=i+1;j<pts.length;j++)line(p,pts[j],120);if(mouse)line(p,mouse,180)})};draw();const words=['Web developer and designer','Computer science student','AI and DevOps learner'],el=$('typed');let w=0,n=words[0].length,dir=-1;
 const tick=()=>{n+=dir;el.textContent=words[w].slice(0,n);let wait=dir>0?70:35;if(n===words[w].length){dir=-1;wait=2200}else if(n===0){dir=1;w=(w+1)%words.length}setTimeout(tick,wait)};setTimeout(tick,2500)}})();
 </script>
 <script>
