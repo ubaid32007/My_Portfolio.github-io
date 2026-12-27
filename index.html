@@ -44,7 +44,7 @@ nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--onstudio)}
 .intro{position:relative;min-height:620px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:64px}
 .open{display:flex;align-items:center;gap:10px;border:1px solid #ffffff33;border-radius:99px;padding:5px 16px;font-size:14px;background:#0003;margin-bottom:24px}
 .open i{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
-h1{font-size:clamp(2.6rem,5.5vw,4.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;letter-spacing:0;line-height:1.2;color:#e3e5e8}
 .role{font:600 clamp(1.3rem,2.6vw,1.8rem)/1.25 var(--display);color:var(--gold);margin-top:20px}
 .intro .lead{max-width:26em;color:#d5d7da;margin:16px 0 32px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -179,7 +179,7 @@ footer h2::after{background:var(--ink)}
 @keyframes shine{from{background-position:150% 0}60%,to{background-position:-60% 0}}
 }
 @media (prefers-reduced-motion:reduce){#net{display:none}.marquee div{flex-wrap:wrap;width:auto;justify-content:center}.marquee span:nth-child(n+15){display:none}}
-.w{display:block}.w span{display:inline-block}
+.w{display:inline-block}.w span{display:inline-block}
 .loader{position:fixed;inset:0;z-index:20;background:var(--studio);color:var(--gold);display:none;place-items:center;pointer-events:none}
 .loader>div{display:grid;justify-items:center;gap:18px}.loader b{font:800 56px var(--display)}
 .loader span{position:relative;display:block;width:180px;height:180px}.loader span::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:4px solid transparent;border-top-color:var(--gold);border-right-color:var(--gold)}
@@ -198,7 +198,6 @@ footer h2::after{background:var(--ink)}
 .intro>*{animation-delay:2.1s}.intro>h1{animation:none}.intro>:nth-child(3){animation-delay:2.6s}.intro>:nth-child(4){animation-delay:2.75s}.intro>:nth-child(5){animation-delay:2.9s}
 .portrait{animation-delay:2s}
 .w span{animation:drop .7s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(2.1s + var(--i)*.07s)}@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-12deg)}}
-.role{text-shadow:0 0 24px #f2b53f66}
 .aurora i{animation:drift 14s ease-in-out infinite alternate}.aurora i:nth-child(2){animation-duration:18s;animation-direction:alternate-reverse}.aurora i:nth-child(3){animation-duration:11s}
 @keyframes drift{to{transform:translate(120px,90px) scale(1.35)}}
 .marquee.back div{animation-direction:reverse;animation-duration:26s}
@@ -206,7 +205,6 @@ footer h2::after{background:var(--ink)}
 .phone{animation:bob 4s ease-in-out infinite}.case:nth-of-type(even) .phone{animation-delay:-2s}@keyframes bob{50%{transform:translateY(-12px) rotate(1.5deg)}}
 .open i{animation:ping 1.8s ease-out infinite}@keyframes ping{from{box-shadow:0 0 0 0 #4ade80aa}to{box-shadow:0 0 0 12px #4ade8000}}
 .time li::before{animation:ping2 2.2s ease-out infinite}@keyframes ping2{from{box-shadow:0 0 0 0 #f2b53faa}to{box-shadow:0 0 0 10px #f2b53f00}}
-.logo{background:linear-gradient(90deg,var(--onstudio) 35%,var(--gold),var(--onstudio) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s linear infinite}@keyframes sheen{from{background-position:100% 0}to{background-position:-50% 0}}
 #up{animation:hop 2s ease-in-out infinite}@keyframes hop{50%{translate:0 -8px}}
 }
 /*adv*/
@@ -247,6 +245,7 @@ main h2,section.block h2{background:linear-gradient(100deg,var(--fg) 40%,#e0901e
 .quick a:hover{translate:0 -3px}.quick svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .quick .q-gh:hover{background:#0b2545;border-color:#6b8fc7}.quick .q-in:hover{background:#0a66c2;border-color:#0a66c2}.quick .q-wa:hover{background:#128c4a;border-color:#25d366}.quick .q-em:hover{background:#d93a2c;border-color:#ea4335}
 @media (prefers-reduced-motion:no-preference){.intro>.quick{animation-delay:3.05s}}
+.intro .role{font-size:1.15rem}
 </style>
 </head>
 <body>
