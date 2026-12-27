@@ -44,7 +44,7 @@ nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--onstudio)}
 .intro{position:relative;min-height:620px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:64px}
 .open{display:flex;align-items:center;gap:10px;border:1px solid #ffffff33;border-radius:99px;padding:5px 16px;font-size:14px;background:#0003;margin-bottom:24px}
 .open i{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
-h1{font-size:clamp(4rem,11vw,8.5rem);font-weight:800;letter-spacing:-.035em;line-height:.9}
+h1{font-size:clamp(2.6rem,5.5vw,4.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .role{font:600 clamp(1.3rem,2.6vw,1.8rem)/1.25 var(--display);color:var(--gold);margin-top:20px}
 .intro .lead{max-width:26em;color:#d5d7da;margin:16px 0 32px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -219,6 +219,34 @@ footer h2::after{background:var(--ink)}
 .case:hover::after,.cards a:hover::after{opacity:1;animation:turn 2.5s linear infinite}@keyframes turn{to{--a:360deg}}
 .stage .browser{transform:perspective(900px) rotateX(calc(var(--rx,0deg) + var(--sx,0deg))) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
 }
+/*more*/
+.fly,.star,.waves,.navline,.bit{pointer-events:none}
+.waves,.fly,.star,.navline{display:none}
+@media (prefers-reduced-motion:no-preference){
+html{overflow-x:clip}
+.fly{display:block;position:fixed;inset:0;overflow:hidden;z-index:7}
+.fly i{position:absolute;bottom:-60px;font:700 22px ui-monospace,monospace;font-style:normal;color:#e0a32e;opacity:0;animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{10%,80%{opacity:.28}to{translate:var(--x) -115vh;rotate:var(--r)}}
+.star{display:block;position:absolute;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffe2a3);rotate:25deg;opacity:0;animation:shoot 5s ease-in infinite}
+@keyframes shoot{0%{opacity:0;translate:0 0}5%{opacity:1}22%,100%{opacity:0;translate:420px 196px}}
+footer{position:relative}
+.waves{display:block;position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:64px;overflow:hidden}
+.waves svg{position:absolute;left:0;bottom:0;width:200%;height:100%;fill:var(--gold);animation:wave 9s linear infinite}
+.waves svg+svg{opacity:.45;animation-duration:5s;animation-direction:reverse;height:80%}
+@keyframes wave{to{transform:translateX(-50%)}}
+main h2,section.block h2{background:linear-gradient(100deg,var(--fg) 40%,#e0901e 50%,#2dd4bf 56%,var(--fg) 66%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{from{background-position:100% 0}to{background-position:0 0}}
+.navline{display:block;position:absolute;height:3px;border-radius:3px;background:var(--gold);transition:left .45s cubic-bezier(.3,1.5,.5,1),width .45s,top .45s;width:0}
+.sub .wd{display:inline-block}
+.track i{position:relative;overflow:hidden}.track i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);translate:-100% 0;animation:gleam 2.4s ease-in-out infinite}@keyframes gleam{60%,to{translate:100% 0}}
+.reach svg{animation:ring 3s ease-in-out infinite}.reach>:nth-child(2) svg{animation-delay:.3s}.reach>:nth-child(3) svg{animation-delay:.6s}.reach>:nth-child(4) svg{animation-delay:.9s}.reach>:nth-child(5) svg{animation-delay:1.2s}
+@keyframes ring{0%,70%,100%{rotate:0deg}75%{rotate:-18deg}80%{rotate:16deg}85%{rotate:-10deg}90%{rotate:6deg}}
+}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.quick a{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font:600 14.5px var(--body);text-decoration:none;transition:background .2s,border-color .2s,translate .2s}
+.quick a:hover{translate:0 -3px}.quick svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quick .q-gh:hover{background:#0b2545;border-color:#6b8fc7}.quick .q-in:hover{background:#0a66c2;border-color:#0a66c2}.quick .q-wa:hover{background:#128c4a;border-color:#25d366}.quick .q-em:hover{background:#d93a2c;border-color:#ea4335}
+@media (prefers-reduced-motion:no-preference){.intro>.quick{animation-delay:3.05s}}
 </style>
 </head>
 <body>
@@ -238,6 +266,7 @@ footer h2::after{background:var(--ink)}
 <p class="role" aria-label="Web developer and designer"><span id="typed" aria-hidden="true">Web developer and designer</span><span class="caret" aria-hidden="true"></span></p>
 <p class="lead">I build web apps people can actually use, from online stores to booking systems. Computer science student at UET Mardan, Pakistan.</p>
 <div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div>
+<div class="quick" role="group" aria-label="My profiles"><a class="q-gh" href="https://github.com/ubaid32007"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>GitHub</a><a class="q-in" href="https://www.linkedin.com/in/ubaid-akbar-1b5799345"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>LinkedIn</a><a class="q-wa" href="https://wa.me/923238847035?s=t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>WhatsApp</a><a class="q-em" href="mailto:akbarubaid30@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"/></svg>Email</a></div>
 </div>
 </header>
 <div class="facts"><div class="wrap">
@@ -315,7 +344,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const again=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)delete e.target.dataset.in}),{rootMargin:'150px 0px'});
 const ease='cubic-bezier(.2,.7,.2,1)';
 const reveal=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.in)return;const t=e.target;t.dataset.in=1;const d=i++*90;
-const from=t.matches('.case')?'translateY(60px) scale(.96)':t.matches('.time li,.edu')?'translateX(-50px)':'translateY(44px)';
+const side=(t.parentElement&&[...t.parentElement.children].indexOf(t)%2)?1:-1;const from=t.matches('.mini,.xp article,.bars article,.hi,.cards li')?`perspective(800px) translateX(${side*40}px) rotateY(${side*55}deg) scale(.85)`:t.matches('.case')?'translateY(60px) scale(.96)':t.matches('.time li,.edu')?'translateX(-50px)':'translateY(44px)';
 t.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:700,delay:d,easing:ease,fill:'backwards'});
 t.querySelectorAll('.track i').forEach(b=>b.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:1400,delay:d+250,easing:ease,fill:'backwards'}));
 if(t.matches('h2'))t.animate([{width:'0px'},{width:'64px'}],{duration:800,delay:250,easing:ease,fill:'backwards',pseudoElement:'::after'})})},{threshold:.12});
@@ -391,6 +420,34 @@ try{const res=await fetch('https://formsubmit.co/ajax/akbarubaid30@gmail.com',{m
 const j=await res.json();if(!res.ok||String(j.success)!=='true')throw 0;f.reset();st.textContent="Message sent. Thank you, I'll reply by email.";st.classList.add('ok')}
 catch(err){st.textContent="Your message wasn't sent. Please use WhatsApp or Email instead.";st.classList.add('bad')}
 b.disabled=false;label.textContent='Send message'}})();
+</script>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const all=q=>[...document.querySelectorAll(q)],make=(tag,cls,to)=>{const e=document.createElement(tag);e.className=cls;e.setAttribute('aria-hidden','true');to.append(e);return e};
+/* code symbols drifting up */
+const fly=make('div','fly',document.body),sym=['{ }','</>',';','( )','=>','#','[ ]','&&'],n=innerWidth<700?7:16;
+for(let i=0;i<n;i++){const b=make('i','bit',fly);b.textContent=sym[i%sym.length];b.style.left=(i*97/n+Math.random()*3)+'%';
+b.style.setProperty('--t',14+Math.random()*16+'s');b.style.setProperty('--d',-Math.random()*26+'s');b.style.setProperty('--x',(Math.random()*160-80)+'px');b.style.setProperty('--r',(Math.random()*360-180)+'deg')}
+/* shooting stars in the opening screen */
+const hero=document.getElementById('top');
+[[8,6,0],[40,2,1.7],[62,18,3.4]].forEach(([x,y,d])=>{const e=make('i','star',hero);e.style.left=x+'%';e.style.top=y+'%';e.style.animationDelay=d+'s'});
+/* waves above the contact section */
+const foot=document.getElementById('contact'),w=make('div','waves',foot),path='<svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30Q75 0 150 30T300 30T450 30T600 30T750 30T900 30T1050 30T1200 30V60H0Z"/></svg>';w.innerHTML=path+path;
+/* menu underline slides to the current section */
+const bar=document.querySelector('.bar'),line=make('i','navline',bar),nav=bar.querySelector('nav');
+const place=()=>{const a=nav.querySelector('[aria-current]');if(!a){line.style.width=0;return}const q=a.getBoundingClientRect(),p=bar.getBoundingClientRect(),m=nav.getBoundingClientRect(),vis=q.right<=m.right+1&&q.left>=m.left-1;line.style.left=q.left-p.left+'px';line.style.top=q.bottom-p.top+2+'px';line.style.width=vis?q.width+'px':0};
+new MutationObserver(place).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('resize',place);nav.addEventListener('scroll',place);
+/* intro lines rise word by word, every visit */
+all('.sub').forEach(p=>{const words=p.textContent.split(' ');p.textContent='';words.forEach((t,i)=>{const e=document.createElement('span');e.className='wd';e.textContent=t;p.append(e,i<words.length-1?' ':'')})});
+let armed=new WeakSet();
+const talk=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||armed.has(e.target))return;armed.add(e.target);[...e.target.children].forEach((x,i)=>x.animate([{opacity:0,transform:'translateY(18px) rotate(6deg)'},{opacity:1,transform:'none'}],{duration:450,delay:200+i*35,fill:'backwards'}))})),
+rest=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)armed.delete(e.target)}),{rootMargin:'150px 0px'});
+all('.sub').forEach(p=>{talk.observe(p);rest.observe(p)});
+/* confetti when a message is sent */
+const st=document.querySelector('.msg .status'),colors=['#f2b53f','#25d366','#0a66c2','#ea4335','#2dd4bf','#818cf8'];
+new MutationObserver(()=>{if(!st.classList.contains('ok'))return;const q=st.getBoundingClientRect();for(let i=0;i<90;i++){const p=make('i','spark',document.body);p.style.background=colors[i%6];p.style.borderRadius=i%2?'2px':'50%';
+const x=q.left+q.width/2,y=q.top,dx=(Math.random()-.5)*520,up=120+Math.random()*260;
+p.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x+dx*.6}px,${y-up}px) rotate(300deg)`,offset:.4},{transform:`translate(${x+dx}px,${y+200}px) rotate(720deg)`,opacity:0}],{duration:1600+Math.random()*800,easing:'ease-out',fill:'forwards'}).onfinish=()=>p.remove()}}).observe(st,{attributes:true,attributeFilter:['class']})})();
 </script>
 </body>
 </html>
