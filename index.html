@@ -198,6 +198,16 @@ footer h2::after{background:var(--ink)}
 .logo{background:linear-gradient(90deg,var(--onstudio) 35%,var(--gold),var(--onstudio) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s linear infinite}@keyframes sheen{from{background-position:100% 0}to{background-position:-50% 0}}
 #up{animation:hop 2s ease-in-out infinite}@keyframes hop{50%{translate:0 -8px}}
 }
+/*adv*/
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.spark{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#f2b53f;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:no-preference){
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.case,.cards a{position:relative}
+.case::after,.cards a::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 55%,#f2b53f,#2dd4bf,#818cf8,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.case:hover::after,.cards a:hover::after{opacity:1;animation:turn 2.5s linear infinite}@keyframes turn{to{--a:360deg}}
+.stage .browser{transform:perspective(900px) rotateX(calc(var(--rx,0deg) + var(--sx,0deg))) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
+}
 </style>
 </head>
 <body>
@@ -313,6 +323,35 @@ const tick=()=>{n+=dir;el.textContent=words[w].slice(0,n);let wait=dir>0?70:35;i
 const tabs=document.querySelectorAll('.tabs button');
 function show(k){tabs.forEach(t=>t.setAttribute('aria-pressed',t.dataset.k===k));document.querySelectorAll('.cards li').forEach(c=>c.hidden=k!=='all'&&c.dataset.k!==k)}
 tabs.forEach(t=>t.onclick=()=>show(t.dataset.k));
+</script>
+
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const all=q=>[...document.querySelectorAll(q)];
+/* screenshots stand up as you scroll to them */
+const stages=all('.stage');let queued=false;
+const stand=()=>{queued=false;stages.forEach(st=>{const b=st.querySelector('.browser');if(!b)return;const k=Math.min(1,Math.max(0,(st.getBoundingClientRect().top-innerHeight*.3)/(innerHeight*.7)));b.style.setProperty('--sx',k*32+'deg');b.style.setProperty('--sc',1-k*.18)})};
+/* scrolling strips speed up with the scroll */
+let last=scrollY,boost=0;const strips=all('.marquee div');
+const coast=()=>{boost*=.92;strips.forEach(d=>d.getAnimations().forEach(a=>a.playbackRate=1+boost));if(boost>.05)requestAnimationFrame(coast);else{boost=0;strips.forEach(d=>d.getAnimations().forEach(a=>a.playbackRate=1))}};
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(stand)}const idle=!boost;boost=Math.min(7,boost+Math.abs(scrollY-last)/40);last=scrollY;if(idle&&boost)requestAnimationFrame(coast)},{passive:true});stand();
+/* headings decode, timeline line draws */
+const set='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&';
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;seen.unobserve(t);
+if(t.matches('li')){t.animate([{transform:'scaleY(0)',transformOrigin:'top'},{transform:'none',transformOrigin:'top'}],{duration:900,delay:200,fill:'backwards',pseudoElement:'::after'});return}
+const n=t.firstChild,full=n.nodeValue,start=performance.now();t.setAttribute('aria-label',full);
+const step=now=>{const done=Math.floor((now-start)/900*full.length);n.nodeValue=[...full].map((c,i)=>i<done||c===' '?c:set[Math.random()*set.length|0]).join('');if(done<full.length)requestAnimationFrame(step);else n.nodeValue=full};requestAnimationFrame(step)}),{threshold:.6});
+all('h2,.time li').forEach(e=>seen.observe(e));
+/* project cards glide when filtered */
+all('.tabs button').forEach(btn=>{const old=btn.onclick;btn.onclick=e=>{const cards=all('.cards li'),before=new Map(cards.filter(c=>!c.hidden).map(c=>[c,c.getBoundingClientRect()]));old.call(btn,e);
+cards.filter(c=>!c.hidden).forEach((c,i)=>{c.getAnimations().forEach(a=>a.cancel());const a=before.get(c),b=c.getBoundingClientRect();c.animate([a?{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`}:{opacity:0,transform:'scale(.6) rotate(-4deg)'},{opacity:1,transform:'none'}],{duration:550,delay:i*25,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'backwards'})})}});
+/* theme spreads out from the button */
+const tb=document.getElementById('theme'),flip=tb.onclick;
+if(document.startViewTransition)tb.onclick=()=>{const q=tb.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+document.startViewTransition(()=>flip()).ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:700,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'}))};
+/* gold sparks on click or tap */
+addEventListener('click',e=>{if(!e.clientX&&!e.clientY)return;for(let i=0;i<12;i++){const p=document.createElement('i');p.className='spark';document.body.append(p);const g=i/12*Math.PI*2,d=35+Math.random()*35;
+p.animate([{transform:`translate(${e.clientX}px,${e.clientY}px)`},{transform:`translate(${e.clientX+Math.cos(g)*d}px,${e.clientY+Math.sin(g)*d}px) scale(0)`}],{duration:600,easing:'ease-out',fill:'forwards'}).onfinish=()=>p.remove()}})})();
 </script>
 </body>
 </html>
